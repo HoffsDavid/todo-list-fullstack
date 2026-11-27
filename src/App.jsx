@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import TaskForm from "./components/TaskForm";
 import RenderTask from "./components/RenderTask";
 import TaskDescription from "./pages/TaskDescripton";
@@ -52,6 +53,14 @@ function App() {
 
   return (
     <div className="app">
+      <div className="flex justify-end p-4">
+        <Link
+          to="/orcamento"
+          className="rounded-md bg-neutral-800 px-4 py-2 text-sm font-semibold text-gray-200 hover:bg-neutral-700"
+        >
+          Gerar orçamento
+        </Link>
+      </div>
       {selectedTask ? (
         <TaskDescription
           task={selectedTask}

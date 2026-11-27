@@ -7,3 +7,83 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
+
+/* ===================== Gerador de Orçamento ===================== */
+.orcamento-page {
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+}
+
+.folha {
+  width: 210mm;
+  height: 297mm;
+  padding: 7mm;
+  box-sizing: border-box;
+}
+
+.folha-borda {
+  height: 100%;
+  border: 0.6mm solid #000;
+  padding: 7mm 6mm 10mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-dr-aco {
+  font-family: "Montserrat", "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+  font-size: 19mm;
+  letter-spacing: -1.4mm;
+  line-height: 1;
+}
+
+.folha-linha {
+  border-bottom: 0.3mm solid #000;
+  min-height: 1.2em;
+  line-height: 1.2;
+}
+
+.folha-tabela th,
+.folha-tabela td {
+  border: 0.35mm solid #000;
+  height: 10mm;
+  padding: 0 2.5mm;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #fff !important;
+    margin: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .orcamento-page,
+  .orcamento-page main {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    min-height: 0 !important;
+  }
+  .folha-wrap {
+    height: auto !important;
+  }
+  .folha-escala {
+    transform: none !important;
+  }
+  .folha {
+    box-shadow: none !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
